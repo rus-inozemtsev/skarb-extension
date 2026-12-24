@@ -500,11 +500,12 @@ function handleListKey(event: KeyboardEvent) {
   event.preventDefault();
 }
 
-for (const value of LENGTHS) {
+for (const [index, value] of LENGTHS.entries()) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "ui-button ui-button-quiet";
   button.textContent = String(value);
+  button.title = `⌥${index + 1}`;
   button.addEventListener("click", () => setLength(value));
   get("lengths").append(button);
 }
