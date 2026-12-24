@@ -503,7 +503,7 @@ function handleListKey(event: KeyboardEvent) {
 for (const value of LENGTHS) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "ui-button ui-button-secondary";
+  button.className = "ui-button ui-button-quiet";
   button.textContent = String(value);
   button.addEventListener("click", () => setLength(value));
   get("lengths").append(button);
