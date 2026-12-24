@@ -34,6 +34,7 @@ Click the icon, or press `⌃⇧P`, on a page with a login form. The keys can be
 | `G`            | Opens the generator, then generates another one     |
 | `⌥1` `⌥2` `⌥3` | Generates a password of 8, 12 or 16 characters      |
 | `⌥G` `⌥C`      | Generates or copies a password while you are typing |
+| `L` `⌥L`       | Changes the language                                |
 | `⌘Enter`       | Saves the new password and fills it in              |
 | `Esc`          | Goes back, then closes the window                   |
 
@@ -41,6 +42,7 @@ Click the icon, or press `⌃⇧P`, on a page with a login form. The keys can be
 - A generated password has lowercase and uppercase letters, digits and `_`, at least one of each.
 - The generator also works when Skarb is closed or locked, and on pages without forms.
 - A form is never submitted for you.
+- The window is in English, Belarusian and Russian. It starts in the language of the browser and remembers the one you choose.
 
 ## Security
 

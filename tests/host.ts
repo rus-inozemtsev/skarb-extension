@@ -15,7 +15,8 @@ type Entry = {
   password: string;
 };
 
-const file = Bun.file(join(process.env.SKARB_TEST_DIR ?? ".", "entries.json"));
+const directory = process.env.SKARB_TEST_DIR ?? ".";
+const file = Bun.file(join(directory, "entries.json"));
 
 function answer(request: Record<string, string>, entries: Entry[]): unknown {
   const entry = entries.find(({ id }) => id === request.id);
@@ -58,7 +59,12 @@ if (request.type === "save") {
   entries.push({ id: crypto.randomUUID(), origin, name, login, password });
   await file.write(JSON.stringify(entries));
 }
-const output = Buffer.from(JSON.stringify({ Ok: answer(request, entries) }));
+const isLocked = await Bun.file(join(directory, "locked")).exists();
+const output = Buffer.from(
+  JSON.stringify(
+    isLocked ? { Err: "locked" } : { Ok: answer(request, entries) },
+  ),
+);
 const size = Buffer.alloc(4);
 size.writeUInt32LE(output.length);
 await Bun.write(Bun.stdout, Buffer.concat([size, output]));

@@ -85,6 +85,7 @@ beforeAll(async () => {
     executablePath: CHROME,
     headless: true,
     pipe: true,
+    args: SCREENSHOTS ? ["--screen-info={1600x1200 devicePixelRatio=2}"] : [],
     enableExtensions: true,
     userDataDir: directory,
     env: { ...process.env, SKARB_TEST_DIR: directory },
@@ -112,14 +113,16 @@ async function click(): Promise<Page> {
     candidate.url().startsWith(`chrome-extension://${extension.id}/popup`),
   );
   const popup = await target.asPage();
-  await popup.waitForSelector("#title:not(:empty)");
   await popup.waitForSelector(
     ":is(#logins, #message, #editor, #generator):not([hidden])",
   );
   return popup;
 }
 
-async function press(popup: Page, code: "KeyN" | "KeyG" | "KeyC" | "Digit1") {
+async function press(
+  popup: Page,
+  code: "KeyN" | "KeyG" | "KeyC" | "KeyL" | "Digit1",
+) {
   await popup.keyboard.down("Alt");
   await popup.keyboard.press(code);
   await popup.keyboard.up("Alt");
@@ -134,7 +137,11 @@ async function finish(popup: Page) {
 
 async function shoot(popup: Page, name: string) {
   if (SCREENSHOTS) {
-    await popup.screenshot({ path: `${SCREENSHOTS}/${name}.png` });
+    await Bun.sleep(300);
+    await popup.screenshot({
+      path: `${SCREENSHOTS}/${name}.png`,
+      fullPage: true,
+    });
   }
 }
 
@@ -217,7 +224,7 @@ test("does not fill a frame of another site", async () => {
   await popup.waitForSelector("#list li");
   await popup.keyboard.press("Enter");
   await popup.waitForFunction(() =>
-    document.querySelector("#status")?.textContent?.includes("no login form"),
+    document.querySelector("#status:not(:empty)"),
   );
   const inside = await frame.$$eval("input", (inputs) =>
     inputs.map((input) => input.value),
@@ -242,10 +249,80 @@ test("generates a password on a page of the browser", async () => {
   const text = await popup.$eval("#generated", (item) => item.textContent);
   expect(text).toMatch(/^\w{8,16}$/);
   await press(popup, "KeyC");
-  await popup.waitForFunction(() =>
-    document
-      .querySelector("#status")
-      ?.textContent?.startsWith("Password copied"),
-  );
+  await popup.waitForSelector("#status:not(:empty):not(.error)");
   await popup.close();
 });
+
+test("remembers the language and links to the website in it", async () => {
+  const read = (popup: Page) =>
+    popup.evaluate(() => ({
+      language: document.documentElement.lang,
+      heading: document.querySelector("h1")?.textContent,
+      section: document.querySelector("#title")?.textContent,
+      website: document.querySelector<HTMLAnchorElement>("#website")?.href,
+    }));
+  const expected = {
+    en: ["Password generator", "https://skarb.plotno.by/"],
+    be: ["Генератар пароляў", "https://skarb.plotno.by/be"],
+    ru: ["Генератор паролей", "https://skarb.plotno.by/ru"],
+  };
+  await page.goto("about:blank");
+  for (const [language, [section, website]] of Object.entries(expected)) {
+    const popup = await click();
+    await popup.click(`#languages [lang=${language}]`);
+    await shoot(popup, `generator-${language}`);
+    await popup.close();
+    const next = await click();
+    expect(await read(next)).toEqual({
+      language,
+      heading: "Skarb",
+      section,
+      website,
+    });
+    await next.close();
+  }
+  await open("/login");
+  const popup = await click();
+  await popup.waitForSelector("#list li");
+  await shoot(popup, "logins-ru");
+  await press(popup, "KeyN");
+  await shoot(popup, "new-ru");
+  await popup.close();
+});
+
+test("has equal space around its content on every screen", async () => {
+  await page.goto("about:blank");
+  const popup = await click();
+  const spaces = await popup.evaluate(() => {
+    const { bottom, left } = document
+      .querySelector("footer")!
+      .getBoundingClientRect();
+    const visible = [...document.body.children].filter(
+      (item) => item.getClientRects().length > 0,
+    );
+    return {
+      below: document.body.getBoundingClientRect().bottom - bottom,
+      left,
+      empty: visible.filter((item) => item.clientHeight === 0).length,
+    };
+  });
+  expect(spaces).toEqual({ below: 16, left: 16, empty: 0 });
+  await popup.close();
+});
+
+test.skipIf(Boolean(process.env.SKARB_APP))(
+  "explains in the chosen language that the vault is locked",
+  async () => {
+    const mark = Bun.file(join(directory, "locked"));
+    await mark.write("");
+    await open("/login");
+    const popup = await click();
+    await popup.waitForSelector("#message:not([hidden])");
+    await press(popup, "KeyL");
+    const read = () => popup.$eval("#message-text", (item) => item.textContent);
+    expect(await read()).toStartWith("The vault is locked.");
+    await shoot(popup, "locked");
+    await popup.close();
+    await mark.delete();
+  },
+);

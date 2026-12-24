@@ -19,10 +19,32 @@ import {
   showApp,
   SkarbError,
 } from "./skarb";
+import {
+  type Language,
+  LANGUAGES,
+  loadLanguage,
+  saveLanguage,
+  type TextKey,
+  TEXTS,
+} from "./texts";
 
 /** Address from which the app can be downloaded. */
 const DOWNLOAD_URL =
   "https://github.com/rus-inozemtsev/skarb-desktop/releases/latest";
+
+/** Addresses of the website of Skarb. */
+const WEBSITE_URLS: Record<Language, string> = {
+  en: "https://skarb.plotno.by",
+  be: "https://skarb.plotno.by/be",
+  ru: "https://skarb.plotno.by/ru",
+};
+
+/** Addresses of the website of plotno. */
+const STUDIO_URLS: Record<Language, string> = {
+  en: "https://plotno.by",
+  be: "https://plotno.by/be",
+  ru: "https://plotno.by/ru",
+};
 
 /** Largest number of characters in a title. */
 const TITLE_LIMIT = 200;
@@ -33,13 +55,15 @@ type Screen = "message" | "logins" | "editor" | "generator";
 /** Page on which the user clicked the icon. */
 type Page = { tabId: number; url: string; host: string } & PageResult;
 
-/** Explanations of the errors that the user can fix. */
-const MESSAGES: Record<string, string> = {
-  not_installed:
-    "Logins are kept in the Skarb app. Install it, open it once and click the icon again.",
-  not_running: "Skarb is closed. Open it and unlock the vault.",
-  locked: "The vault is locked. Unlock it in Skarb and click the icon again.",
-  no_vault: "Create a vault in Skarb first.",
+/** Text and button of the message about an error. */
+type Problem = { text: TextKey; button: TextKey };
+
+/** Messages about the errors that the user can fix. */
+const PROBLEMS: Record<string, Problem> = {
+  not_installed: { text: "notInstalled", button: "getApp" },
+  not_running: { text: "notRunning", button: "openApp" },
+  locked: { text: "locked", button: "openApp" },
+  no_vault: { text: "noVault", button: "openApp" },
 };
 
 function get<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -57,6 +81,10 @@ const passwordInput = get<HTMLInputElement>("password");
 const generated = get("generated");
 const saveButton = get<HTMLButtonElement>("save");
 
+let language = loadLanguage();
+/** Text below the buttons. */
+let status: { key: TextKey; isError: boolean } | undefined;
+let problem: Problem = PROBLEMS.not_running;
 let screen: Screen = "logins";
 /** Screen to which the user returns. */
 let home: Screen = "logins";
@@ -67,11 +95,59 @@ let length = loadLength();
 /** Whether an action is running, so that a repeated key does not start it again. */
 let isBusy = false;
 
-function setStatus(text: string, isError = false) {
-  const status = get("status");
-  status.textContent = text;
-  status.classList.toggle("error", isError);
-  status.setAttribute("role", isError ? "alert" : "status");
+function setStatus(key?: TextKey, isError = false) {
+  status = key && { key, isError };
+  renderStatus();
+}
+
+function renderStatus() {
+  const element = get("status");
+  element.textContent = status ? TEXTS[language][status.key] : "";
+  element.classList.toggle("error", status?.isError ?? false);
+  element.setAttribute("role", status?.isError ? "alert" : "status");
+}
+
+/** Writes all texts of the window in the chosen language. */
+function renderTexts() {
+  const texts = TEXTS[language];
+  document.documentElement.lang = language;
+  for (const element of document.querySelectorAll<HTMLElement>("[data-text]")) {
+    element.textContent = texts[element.dataset.text as TextKey];
+  }
+  for (const element of document.querySelectorAll<HTMLElement>(
+    "[data-label]",
+  )) {
+    element.ariaLabel = texts[element.dataset.label as TextKey];
+  }
+  get("back").ariaLabel = texts.back;
+  get("back").title = `${texts.back} (Esc)`;
+  get("languages").title = `${texts.language} (⌥L)`;
+  get("message-text").textContent = texts[problem.text];
+  get("message-action").textContent = texts[problem.button];
+  get("title").textContent = {
+    message: "",
+    logins: page?.host ?? "",
+    editor: texts.editor,
+    generator: texts.generator,
+  }[screen];
+  get<HTMLAnchorElement>("website").href = WEBSITE_URLS[language];
+  get<HTMLAnchorElement>("studio").href = STUDIO_URLS[language];
+  [...get("languages").children].forEach((button, index) => {
+    button.ariaPressed = String(LANGUAGES[index] === language);
+  });
+  for (const [index, { login }] of logins.entries()) {
+    const title = list.children[index]?.firstElementChild;
+    if (title) {
+      title.textContent = login || texts.noLogin;
+    }
+  }
+  renderStatus();
+}
+
+function setLanguage(next: Language) {
+  language = next;
+  saveLanguage(next);
+  renderTexts();
 }
 
 /** Shows one screen with its buttons and moves the focus to it. */
@@ -83,19 +159,15 @@ function show(next: Screen) {
   const isHome = next === home;
   const hasGenerator = next === "editor" || next === "generator";
   get("back").hidden = isHome;
-  get("mark").hidden = !isHome;
+  get("section").hidden = next === "message";
   get("tools").hidden = !hasGenerator;
   get("new").hidden = next !== "logins";
   get("open-generator").hidden = hasGenerator;
+  get("actions").hidden = next === "generator";
   saveButton.hidden = next !== "editor";
   get("hint").hidden = next !== "logins" || logins.length === 0;
-  get("title").textContent = {
-    message: "Skarb",
-    logins: page?.host ?? "Skarb",
-    editor: "New password",
-    generator: "Password generator",
-  }[next];
-  setStatus("");
+  setStatus();
+  renderTexts();
   const focused = {
     message: get("message-action"),
     logins: logins.length > 0 ? list : get("new"),
@@ -105,31 +177,30 @@ function show(next: Screen) {
   focused.focus();
 }
 
-/** Shows an explanation with a button. */
-function showMessage(text: string, label: string, action: () => void) {
-  get("message-text").textContent = text;
-  const button = get("message-action");
-  button.textContent = label;
-  button.onclick = action;
-  home = "message";
-  show("message");
-}
-
 /** Shows what the user can do about an error of the app. */
 function showProblem(code: string) {
-  if (code === "not_installed") {
-    showMessage(MESSAGES[code], "Get Skarb for Mac", () => {
-      void api.tabs.create({ url: DOWNLOAD_URL }).then(() => window.close());
-    });
-  } else if (code in MESSAGES) {
-    showMessage(MESSAGES[code], "Open Skarb", () => {
-      void run(async () => {
-        await showApp();
-        window.close();
-      });
-    });
+  if (code in PROBLEMS) {
+    problem = PROBLEMS[code];
+    home = "message";
+    show("message");
   } else {
-    setStatus("Something went wrong. Try again.", true);
+    setStatus("failed", true);
+  }
+}
+
+/** Opens a page in a new tab and closes the window. */
+async function openTab(url: string) {
+  await api.tabs.create({ url });
+  window.close();
+}
+
+/** Does what the button of the message says. */
+async function solveProblem() {
+  if (problem.button === "getApp") {
+    await openTab(DOWNLOAD_URL);
+  } else {
+    await showApp();
+    window.close();
   }
 }
 
@@ -203,7 +274,7 @@ function renderLogins() {
       item.id = `login-${index}`;
       item.setAttribute("role", "option");
       const title = document.createElement("p");
-      title.textContent = login || "No login";
+      title.textContent = login || TEXTS[language].noLogin;
       const details = document.createElement("p");
       details.className = "muted";
       details.textContent = name;
@@ -230,7 +301,7 @@ async function fillSelected() {
   if (await fillPage(page, credentials, false)) {
     window.close();
   } else {
-    setStatus("There is no login form here. Press C to copy the password.");
+    setStatus("noForm");
   }
 }
 
@@ -240,7 +311,7 @@ async function copySelected() {
     return;
   }
   await copyPassword(login.id, page.url);
-  setStatus("Password copied. It leaves the clipboard in 30 seconds.");
+  setStatus("copied");
 }
 
 /** Copies a generated password through the app, or directly if the app is not available. */
@@ -249,10 +320,10 @@ async function copyGenerated() {
     screen === "editor" ? passwordInput.value : (generated.textContent ?? "");
   try {
     await copyText(text);
-    setStatus("Password copied. It leaves the clipboard in 30 seconds.");
+    setStatus("copied");
   } catch {
     await navigator.clipboard.writeText(text);
-    setStatus("Password copied. It stays in the clipboard.");
+    setStatus("copiedForever");
   }
 }
 
@@ -260,7 +331,7 @@ function regenerate() {
   const password = generatePassword(length);
   passwordInput.value = password;
   generated.textContent = password;
-  setStatus("");
+  setStatus();
 }
 
 function setLength(next: (typeof LENGTHS)[number]) {
@@ -316,7 +387,7 @@ async function save() {
   logins = await findLogins(url);
   renderLogins();
   show("logins");
-  setStatus("Saved. There is no password field here to fill in.");
+  setStatus("saved");
 }
 
 /** Finds out on which page the user clicked the icon. Returns nothing for a page of the browser. */
@@ -373,6 +444,9 @@ function handleKey(code: string): boolean {
     void run(copySelected);
   } else if (code === "KeyN" && screen === "logins") {
     openEditor();
+  } else if (code === "KeyL") {
+    const position = LANGUAGES.indexOf(language) + 1;
+    setLanguage(LANGUAGES[position % LANGUAGES.length]);
   } else if (index >= 0 && hasGenerator) {
     setLength(LENGTHS[index]);
   } else {
@@ -402,7 +476,23 @@ for (const value of LENGTHS) {
   get("lengths").append(button);
 }
 renderLengths();
+for (const value of LANGUAGES) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.lang = value;
+  button.textContent = value;
+  button.addEventListener("click", () => setLanguage(value));
+  get("languages").append(button);
+}
+renderTexts();
 
+for (const id of ["website", "studio"]) {
+  get(id).addEventListener("click", (event) => {
+    event.preventDefault();
+    void run(() => openTab(get<HTMLAnchorElement>(id).href));
+  });
+}
+get("message-action").addEventListener("click", () => void run(solveProblem));
 list.addEventListener("keydown", handleListKey);
 get("back").addEventListener("click", goBack);
 get("new").addEventListener("click", openEditor);

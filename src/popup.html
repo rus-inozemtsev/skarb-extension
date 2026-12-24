@@ -8,21 +8,19 @@
   </head>
   <body>
     <header>
-      <button
-        id="back"
-        type="button"
-        class="icon-button"
-        aria-label="Back"
-        title="Back (Esc)"
-        hidden
-      >
+      <img src="./mark.svg" alt="" width="27" height="24" />
+      <h1>Skarb</h1>
+      <a id="studio" class="muted">by <span>plotno</span></a>
+    </header>
+
+    <div id="section" hidden>
+      <button id="back" type="button" class="icon-button" hidden>
         <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M16 10H4.5M9.5 5l-5 5 5 5" />
         </svg>
       </button>
-      <img id="mark" src="./mark.svg" alt="" width="27" height="24" />
-      <h1 id="title">Skarb</h1>
-    </header>
+      <h2 id="title"></h2>
+    </div>
 
     <main id="message" hidden>
       <p id="message-text"></p>
@@ -30,21 +28,21 @@
     </main>
 
     <main id="logins" hidden>
-      <ul id="list" role="listbox" tabindex="0" aria-label="Logins"></ul>
-      <p id="empty" class="muted" hidden>No logins for this site yet.</p>
+      <ul id="list" role="listbox" tabindex="0" data-label="logins"></ul>
+      <p id="empty" class="muted" data-text="empty" hidden></p>
     </main>
 
     <form id="editor" hidden>
       <div class="field">
-        <label for="name">Title</label>
+        <label for="name" data-text="title"></label>
         <input id="name" required maxlength="200" autocomplete="off" />
       </div>
       <div class="field">
-        <label for="site">Website</label>
+        <label for="site" data-text="site"></label>
         <input id="site" readonly tabindex="-1" />
       </div>
       <div class="field">
-        <label for="login">Login</label>
+        <label for="login" data-text="login"></label>
         <input
           id="login"
           maxlength="500"
@@ -54,7 +52,7 @@
         />
       </div>
       <div class="field">
-        <label for="password">Password</label>
+        <label for="password" data-text="password"></label>
         <input
           id="password"
           class="password"
@@ -72,28 +70,36 @@
     </main>
 
     <div id="tools" hidden>
-      <button id="regenerate" type="button" class="link">
-        Generate <kbd>⌥G</kbd>
+      <div id="lengths" role="group" data-label="length"></div>
+      <button id="regenerate" type="button" class="secondary">
+        <span data-text="generate"></span> <kbd>⌥G</kbd>
       </button>
-      <div id="lengths" role="group" aria-label="Password length"></div>
-      <button id="copy" type="button" class="link">Copy <kbd>⌥C</kbd></button>
+      <button id="copy" type="button" class="secondary">
+        <span data-text="copy"></span> <kbd>⌥C</kbd>
+      </button>
     </div>
 
-    <footer>
+    <div id="actions" hidden>
       <button id="save" type="submit" form="editor" class="primary" hidden>
-        Save and fill in <kbd>⌘↩</kbd>
+        <span data-text="save"></span> <kbd>⌘↩</kbd>
       </button>
       <button id="new" type="button" class="primary" hidden>
-        New password <kbd>N</kbd>
+        <span data-text="editor"></span> <kbd>N</kbd>
       </button>
       <button id="open-generator" type="button" class="secondary">
-        Generator <kbd>G</kbd>
+        <span data-text="openGenerator"></span> <kbd>G</kbd>
       </button>
-    </footer>
+    </div>
 
     <p id="hint" class="muted" hidden>
-      <span><kbd>↩</kbd>Fill in</span><span><kbd>C</kbd>Copy password</span>
+      <span><kbd>↩</kbd><span data-text="fill"></span></span>
+      <span><kbd>C</kbd><span data-text="copyPassword"></span></span>
     </p>
     <p id="status" role="status"></p>
+
+    <footer>
+      <a id="website">skarb.plotno.by</a>
+      <div id="languages" role="group" data-label="language"></div>
+    </footer>
   </body>
 </html>
