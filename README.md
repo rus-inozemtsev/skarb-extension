@@ -89,4 +89,4 @@ Set `SKARB_APP` to the executable of a running Skarb with an empty vault to test
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE). The font Commissioner has its own license, `src/fonts/OFL.txt`.
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md). The font Commissioner has its own license, `src/fonts/OFL.txt`.
