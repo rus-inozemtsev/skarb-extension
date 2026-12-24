@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Skarb</title>
+    <link rel="stylesheet" href="./popup.css" />
+    <script type="module" src="./popup.ts"></script>
+  </head>
+  <body>
+    <header>
+      <button
+        id="back"
+        type="button"
+        class="icon-button"
+        aria-label="Back"
+        title="Back (Esc)"
+        hidden
+      >
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M16 10H4.5M9.5 5l-5 5 5 5" />
+        </svg>
+      </button>
+      <img id="mark" src="./mark.svg" alt="" width="27" height="24" />
+      <h1 id="title">Skarb</h1>
+    </header>
+
+    <main id="message" hidden>
+      <p id="message-text"></p>
+      <button id="message-action" type="button" class="primary"></button>
+    </main>
+
+    <main id="logins" hidden>
+      <ul id="list" role="listbox" tabindex="0" aria-label="Logins"></ul>
+      <p id="empty" class="muted" hidden>No logins for this site yet.</p>
+    </main>
+
+    <form id="editor" hidden>
+      <div class="field">
+        <label for="name">Title</label>
+        <input id="name" required maxlength="200" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="site">Website</label>
+        <input id="site" readonly tabindex="-1" />
+      </div>
+      <div class="field">
+        <label for="login">Login</label>
+        <input
+          id="login"
+          maxlength="500"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+        />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          class="password"
+          required
+          maxlength="1000"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+        />
+      </div>
+    </form>
+
+    <main id="generator" hidden>
+      <output id="generated" class="password"></output>
+    </main>
+
+    <div id="tools" hidden>
+      <button id="regenerate" type="button" class="link">
+        Generate <kbd>⌥G</kbd>
+      </button>
+      <div id="lengths" role="group" aria-label="Password length"></div>
+      <button id="copy" type="button" class="link">Copy <kbd>⌥C</kbd></button>
+    </div>
+
+    <footer>
+      <button id="save" type="submit" form="editor" class="primary" hidden>
+        Save and fill in <kbd>⌘↩</kbd>
+      </button>
+      <button id="new" type="button" class="primary" hidden>
+        New password <kbd>N</kbd>
+      </button>
+      <button id="open-generator" type="button" class="secondary">
+        Generator <kbd>G</kbd>
+      </button>
+    </footer>
+
+    <p id="hint" class="muted" hidden>
+      <span><kbd>↩</kbd>Fill in</span><span><kbd>C</kbd>Copy password</span>
+    </p>
+    <p id="status" role="status"></p>
+  </body>
+</html>

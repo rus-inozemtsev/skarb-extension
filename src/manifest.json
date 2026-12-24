@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Skarb",
+  "version": "0.0.0",
+  "description": "Fills in logins and generates passwords from the Skarb app, only when you click it.",
+  "homepage_url": "https://skarb.plotno.by",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs8QTswOuDhJS/13qXhAQZG9KJyi8dwYvg/GTPZhqcVFJV3LZqIsb6YgamSvBiZofavIFwmiZJhzinYO3QwYuhAzG5YTYdlC4lCci5cg7uALAXP9dj6KxrNk2/sPwB8RhP5FrM7UW2kuHFWjHnKYCSIiZsBieUPhx8ZbqwJdJoUOPGQfubUCZcH1PkEk+myHR8Gokzyf/xmoxSDRElRpGFzNm38u9FbVATZL/7bE67fTIwK6T8Crkp13nKHUaP5H3E+f+p3ldc7ElgBiz2YH8vY6ANwSIMm7jyeD2GQHQQ7smLtp5Hq9H91BvBTAgQFJ9HVEAEoPZhq/EdUYOj0JnPQIDAQAB",
+  "permissions": ["activeTab", "scripting", "nativeMessaging"],
+  "action": {
+    "default_title": "Skarb",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "MacCtrl+Shift+P"
+      }
+    }
+  }
+}
