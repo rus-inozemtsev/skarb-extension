@@ -2,14 +2,14 @@
   "name": "skarb-extension",
   "license": "LicenseRef-PolyForm-Strict-1.0.0-with-additional-permissions",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "icons": "bun scripts/icons.ts",
     "build": "bun scripts/build.ts",
     "build:safari": "bun run build && bun scripts/build-safari.ts",
     "check": "bun lint && bun fmt --check && bun check",
-    "test": "bun test tests/generator.test.ts",
+    "test": "bun test tests/generator.test.ts tests/update.test.ts",
     "test:browser": "bun run build && bun test tests/browser.test.ts",
     "prepare": "husky"
   },

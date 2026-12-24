@@ -151,6 +151,10 @@ kbd {
   border: 1px solid var(--line);
 }
 
+#update {
+  flex: none;
+}
+
 .secondary:hover,
 .icon-button:hover {
   background: var(--hover);

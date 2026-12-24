@@ -37,5 +37,5 @@ for (const [browser, content] of Object.entries(manifests)) {
     JSON.stringify(content, null, 2),
   );
 }
-const archive = `../skarb-extension-chrome-${version}.zip`;
+const archive = "../skarb-extension-chrome.zip";
 await $`cd dist/chrome && zip -qr -X ${archive} .`;

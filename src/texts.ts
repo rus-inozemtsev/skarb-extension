@@ -45,6 +45,7 @@ const en = {
   saved: "Saved. There is no password field here to fill in.",
   site: "Website",
   title: "Title",
+  update: "New version",
 };
 
 /** Name of a text. */
@@ -85,6 +86,7 @@ export const TEXTS: Record<Language, Record<TextKey, string>> = {
     saved: "Захавана. Тут няма поля для пароля.",
     site: "Сайт",
     title: "Назва",
+    update: "Новая версія",
   },
   ru: {
     back: "Назад",
@@ -118,6 +120,7 @@ export const TEXTS: Record<Language, Record<TextKey, string>> = {
     saved: "Сохранено. Здесь нет поля для пароля.",
     site: "Сайт",
     title: "Название",
+    update: "Новая версия",
   },
 };
 

@@ -10,12 +10,12 @@ You need Skarb for Mac 0.6.0 or newer. Open it once, so that the browsers find i
 
 ### Chrome
 
-1. Download `skarb-extension-chrome-<version>.zip` from the [releases](https://github.com/rus-inozemtsev/skarb-extension/releases) and unpack it into a folder that you will keep.
+1. Download [`skarb-extension-chrome.zip`](https://github.com/rus-inozemtsev/skarb-extension/releases/latest/download/skarb-extension-chrome.zip) and unpack it into a folder that you will keep.
 2. Open `chrome://extensions` and turn on "Developer mode".
 3. Click "Load unpacked" and choose the folder.
 4. Pin Skarb with the puzzle icon in the toolbar.
 
-To update, replace the files in the folder and click the reload icon of Skarb on `chrome://extensions`.
+When there is a new version, the window of the extension shows a button with its number, which opens [the steps of the update](https://plotno.by/docs/skarb/browser-extension#update): replace the files in the folder and click the reload icon of Skarb on `chrome://extensions`.
 
 ### Safari
 
@@ -35,6 +35,7 @@ Click the icon, or press `⌃⇧P`, on a page with a login form. The keys can be
 | `⌥1` `⌥2` `⌥3` | Generates a password of 8, 12 or 16 characters      |
 | `⌥G` `⌥C`      | Generates or copies a password while you are typing |
 | `L` `⌥L`       | Changes the language                                |
+| `U` `⌥U`       | Opens the steps of the update                       |
 | `⌘Enter`       | Saves the new password and fills it in              |
 | `Esc`          | Goes back, then closes the window                   |
 
@@ -46,7 +47,8 @@ Click the icon, or press `⌃⇧P`, on a page with a login form. The keys can be
 
 ## Security
 
-- The extension can read a page only after a click, and only that page: it has the permission `activeTab` and no access to websites. It has no background script and stores nothing except the length of the last password.
+- The extension can read a page only after a click, and only that page: it has the permission `activeTab` and no access to websites. It has no background script and stores nothing except the length of the last password, the chosen language and the latest version.
+- When you open the window, an extension that was installed by hand asks GitHub for the latest version, at most once a day. GitHub sees your IP address, but nothing about the page or your logins. The extension from Safari or from a store makes no network requests, because it is updated for you.
 - The app chooses the entries. It returns only those with the same registrable domain as the page, according to the [Public Suffix List](https://publicsuffix.org), so a similar address gets nothing. Pages without HTTPS get only entries that were saved without HTTPS.
 - Frames inside a page are never filled.
 - The master password is entered only in the app. When the vault is locked, the extension gets no logins.

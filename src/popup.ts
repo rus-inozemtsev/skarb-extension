@@ -27,6 +27,7 @@ import {
   type TextKey,
   TEXTS,
 } from "./texts";
+import { findUpdate } from "./update";
 
 /** Address from which the app can be downloaded. */
 const DOWNLOAD_URL =
@@ -45,6 +46,9 @@ const STUDIO_URLS: Record<Language, string> = {
   be: "https://plotno.by/be",
   ru: "https://plotno.by/ru",
 };
+
+/** Path of the steps of the update on the website of plotno. */
+const UPDATE_PATH = "/docs/skarb/browser-extension#update";
 
 /** Largest number of characters in a title. */
 const TITLE_LIMIT = 200;
@@ -94,6 +98,8 @@ let selected = 0;
 let length = loadLength();
 /** Whether an action is running, so that a repeated key does not start it again. */
 let isBusy = false;
+/** New version of the extension. */
+let update: string | undefined;
 
 function setStatus(key?: TextKey, isError = false) {
   status = key && { key, isError };
@@ -105,6 +111,16 @@ function renderStatus() {
   element.textContent = status ? TEXTS[language][status.key] : "";
   element.classList.toggle("error", status?.isError ?? false);
   element.setAttribute("role", status?.isError ? "alert" : "status");
+}
+
+/** Shows the button of the new version, if there is one. */
+function renderUpdate() {
+  const button = get("update");
+  button.hidden = !update;
+  const label = button.querySelector("span");
+  if (label && update) {
+    label.textContent = `${TEXTS[language].update} ${update}`;
+  }
 }
 
 /** Writes all texts of the window in the chosen language. */
@@ -142,6 +158,7 @@ function renderTexts() {
     }
   }
   renderStatus();
+  renderUpdate();
 }
 
 function setLanguage(next: Language) {
@@ -192,6 +209,17 @@ function showProblem(code: string) {
 async function openTab(url: string) {
   await api.tabs.create({ url });
   window.close();
+}
+
+/** Looks for a new version and shows its button. */
+async function checkUpdate() {
+  update = await findUpdate();
+  renderUpdate();
+}
+
+/** Opens the steps of the update. */
+function openUpdate() {
+  return openTab(STUDIO_URLS[language] + UPDATE_PATH);
 }
 
 /** Does what the button of the message says. */
@@ -447,6 +475,8 @@ function handleKey(code: string): boolean {
   } else if (code === "KeyL") {
     const position = LANGUAGES.indexOf(language) + 1;
     setLanguage(LANGUAGES[position % LANGUAGES.length]);
+  } else if (code === "KeyU" && update) {
+    void run(openUpdate);
   } else if (index >= 0 && hasGenerator) {
     setLength(LENGTHS[index]);
   } else {
@@ -503,6 +533,7 @@ get("editor").addEventListener("submit", (event) => {
   event.preventDefault();
   void run(save);
 });
+get("update").addEventListener("click", () => void run(openUpdate));
 document.addEventListener("keydown", (event) => {
   const { altKey, ctrlKey, metaKey, shiftKey, code } = event;
   if (event.key === "Escape") {
@@ -522,3 +553,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 void run(start);
+void checkUpdate();
