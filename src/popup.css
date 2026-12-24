@@ -107,6 +107,11 @@ h2 {
   flex: 1;
 }
 
+#tools > button {
+  gap: 4px;
+  padding: 0 8px;
+}
+
 #back {
   margin: -8px 0 -8px -10px;
 }
