@@ -60,7 +60,8 @@ h1 {
 }
 
 #studio {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 #studio span,
@@ -118,9 +119,9 @@ kbd {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 16px;
   text-align: center;
 }
 
@@ -224,7 +225,8 @@ kbd {
 }
 
 #list .muted {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 #empty {
@@ -245,14 +247,15 @@ kbd {
 }
 
 label {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 600;
 }
 
 input {
   width: 100%;
   min-height: var(--control-height);
-  padding: 7px 12px;
+  padding: 6px 12px;
   border: 1px solid var(--field);
   border-radius: var(--control-radius);
   outline: none;
@@ -330,7 +333,8 @@ input:read-only {
   display: flex;
   gap: 16px;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 #hint kbd {
@@ -338,7 +342,8 @@ input:read-only {
 }
 
 #status {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
   text-align: center;
 }
 
@@ -357,7 +362,8 @@ footer {
   padding-top: 12px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 #languages {
