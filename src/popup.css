@@ -93,90 +93,30 @@ h2 {
   white-space: nowrap;
 }
 
-button {
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-}
-
-:is(a, button, output):focus-visible {
+:is(a, output, #languages button):focus-visible {
   outline: 3px solid rgb(from var(--foreground) r g b / 30%);
   outline-offset: 0;
-}
-
-button:disabled {
-  opacity: 0.5;
-}
-
-kbd {
-  display: inline-block;
-  min-width: 20px;
-  margin-left: 4px;
-  padding: 0 4px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
-  text-align: center;
 }
 
 .muted {
   color: var(--muted);
 }
 
-.primary,
-.secondary {
+#tools > button,
+#actions button {
   flex: 1;
-  min-height: var(--control-height);
-  padding: 0 8px;
-  border-radius: var(--control-radius);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
-.primary {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.primary:hover {
-  background: color-mix(in oklab, var(--foreground) 90%, var(--background));
-}
-
-.secondary {
-  border: 1px solid var(--line);
-}
-
-#update {
-  flex: none;
-}
-
-.secondary:hover,
-.icon-button:hover {
-  background: var(--hover);
-}
-
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: -4px 0 -4px -4px;
-  padding: 0;
-  border-radius: 8px;
+#back {
+  margin: -8px 0 -8px -10px;
 }
 
 .icon {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -185,12 +125,9 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  align-items: center;
   padding-top: 12px;
   text-align: center;
-}
-
-#message .primary {
-  flex: none;
 }
 
 #list {
@@ -240,38 +177,12 @@ kbd {
   gap: 12px;
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-label {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  min-height: var(--control-height);
-  padding: 6px 12px;
-  border: 1px solid var(--field);
-  border-radius: var(--control-radius);
-  outline: none;
-  background: var(--surface);
-  color: inherit;
-  font: inherit;
+.ui-field {
   -webkit-user-select: text;
   user-select: text;
 }
 
-input:focus {
-  border-color: var(--foreground);
-  box-shadow: 0 0 0 3px rgb(from var(--foreground) r g b / 30%);
-}
-
-input:read-only {
+.ui-field:read-only {
   border-color: var(--line);
   background: none;
   color: var(--muted);
@@ -307,21 +218,6 @@ input:read-only {
 
 #lengths button {
   flex: 1;
-  height: 32px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  font-weight: 600;
-}
-
-#lengths button:hover {
-  background: var(--hover);
-}
-
-#lengths button[aria-pressed="true"] {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
 }
 
 #actions {
@@ -338,7 +234,7 @@ input:read-only {
 }
 
 #hint kbd {
-  margin: 0 4px 0 0;
+  margin-right: 4px;
 }
 
 #status {
@@ -373,7 +269,11 @@ footer {
 
 #languages button {
   padding: 0;
+  border: 0;
   border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
 }
 
 #languages button:hover {

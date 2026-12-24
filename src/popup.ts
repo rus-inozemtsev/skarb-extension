@@ -371,7 +371,9 @@ function setLength(next: (typeof LENGTHS)[number]) {
 
 function renderLengths() {
   [...get("lengths").children].forEach((button, index) => {
-    button.setAttribute("aria-pressed", String(LENGTHS[index] === length));
+    const isChosen = LENGTHS[index] === length;
+    button.ariaPressed = String(isChosen);
+    button.className = `ui-button ${isChosen ? "ui-button-primary" : "ui-button-secondary"}`;
   });
 }
 

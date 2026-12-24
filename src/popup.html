@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-product="skarb">
   <head>
     <meta charset="utf-8" />
     <title>Skarb</title>
@@ -14,9 +14,15 @@
     </header>
 
     <div id="section" hidden>
-      <button id="back" type="button" class="icon-button" hidden>
-        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M16 10H4.5M9.5 5l-5 5 5 5" />
+      <button
+        id="back"
+        type="button"
+        class="ui-button ui-button-quiet ui-button-icon"
+        hidden
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
         </svg>
       </button>
       <h2 id="title"></h2>
@@ -24,7 +30,11 @@
 
     <main id="message" hidden>
       <p id="message-text"></p>
-      <button id="message-action" type="button" class="primary"></button>
+      <button
+        id="message-action"
+        type="button"
+        class="ui-button ui-button-primary"
+      ></button>
     </main>
 
     <main id="logins" hidden>
@@ -33,17 +43,24 @@
     </main>
 
     <form id="editor" hidden>
-      <div class="field">
+      <div class="ui-label">
         <label for="name" data-text="title"></label>
-        <input id="name" required maxlength="200" autocomplete="off" />
+        <input
+          class="ui-field"
+          id="name"
+          required
+          maxlength="200"
+          autocomplete="off"
+        />
       </div>
-      <div class="field">
+      <div class="ui-label">
         <label for="site" data-text="site"></label>
-        <input id="site" readonly tabindex="-1" />
+        <input class="ui-field" id="site" readonly tabindex="-1" />
       </div>
-      <div class="field">
+      <div class="ui-label">
         <label for="login" data-text="login"></label>
         <input
+          class="ui-field"
           id="login"
           maxlength="500"
           autocomplete="off"
@@ -51,11 +68,11 @@
           spellcheck="false"
         />
       </div>
-      <div class="field">
+      <div class="ui-label">
         <label for="password" data-text="password"></label>
         <input
           id="password"
-          class="password"
+          class="ui-field password"
           required
           maxlength="1000"
           autocomplete="off"
@@ -71,34 +88,55 @@
 
     <div id="tools" hidden>
       <div id="lengths" role="group" data-label="length"></div>
-      <button id="regenerate" type="button" class="secondary">
-        <span data-text="generate"></span> <kbd>⌥G</kbd>
+      <button
+        id="regenerate"
+        type="button"
+        class="ui-button ui-button-secondary"
+      >
+        <span data-text="generate"></span> <kbd class="ui-key">⌥G</kbd>
       </button>
-      <button id="copy" type="button" class="secondary">
-        <span data-text="copy"></span> <kbd>⌥C</kbd>
+      <button id="copy" type="button" class="ui-button ui-button-secondary">
+        <span data-text="copy"></span> <kbd class="ui-key">⌥C</kbd>
       </button>
     </div>
 
     <div id="actions" hidden>
-      <button id="save" type="submit" form="editor" class="primary" hidden>
-        <span data-text="save"></span> <kbd>⌘↩</kbd>
+      <button
+        id="save"
+        type="submit"
+        form="editor"
+        class="ui-button ui-button-primary"
+        hidden
+      >
+        <span data-text="save"></span> <kbd class="ui-key">⌘↩</kbd>
       </button>
-      <button id="new" type="button" class="primary" hidden>
-        <span data-text="editor"></span> <kbd>N</kbd>
+      <button id="new" type="button" class="ui-button ui-button-primary" hidden>
+        <span data-text="editor"></span> <kbd class="ui-key">N</kbd>
       </button>
-      <button id="open-generator" type="button" class="secondary">
-        <span data-text="openGenerator"></span> <kbd>G</kbd>
+      <button
+        id="open-generator"
+        type="button"
+        class="ui-button ui-button-secondary"
+      >
+        <span data-text="openGenerator"></span> <kbd class="ui-key">G</kbd>
       </button>
     </div>
 
     <p id="hint" class="muted" hidden>
-      <span><kbd>↩</kbd><span data-text="fill"></span></span>
-      <span><kbd>C</kbd><span data-text="copyPassword"></span></span>
+      <span><kbd class="ui-key">↩</kbd><span data-text="fill"></span></span>
+      <span
+        ><kbd class="ui-key">C</kbd><span data-text="copyPassword"></span
+      ></span>
     </p>
     <p id="status" role="status"></p>
 
-    <button id="update" type="button" class="secondary" hidden>
-      <span></span> <kbd>U</kbd>
+    <button
+      id="update"
+      type="button"
+      class="ui-button ui-button-secondary"
+      hidden
+    >
+      <span></span> <kbd class="ui-key">U</kbd>
     </button>
 
     <footer>
