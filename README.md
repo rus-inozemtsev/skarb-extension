@@ -63,7 +63,7 @@ bun run build
 
 `bun run build:safari` makes `dist/SkarbExtension.appex` for skarb-desktop. It needs the command line tools of Xcode and the Developer ID certificate in `APPLE_SIGNING_IDENTITY`.
 
-`bun icons` makes the icons from the icon of skarb-desktop. `src/generator.ts` is the same as in skarb and skarb-desktop.
+`bun icons` makes the icons from the icon of the Mac app. `src/generator.ts` is the same as in skarb and skarb-desktop.
 
 ## Checks
 

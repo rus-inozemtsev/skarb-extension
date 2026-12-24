@@ -110,7 +110,7 @@ kbd {
 }
 
 .primary:hover {
-  background: #e6d8c8;
+  background: color-mix(in oklab, var(--foreground) 90%, var(--background));
 }
 
 .secondary:hover,

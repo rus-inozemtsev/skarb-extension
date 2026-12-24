@@ -11,7 +11,7 @@
 import { $ } from "bun";
 import manifest from "../src/manifest.json";
 
-const SOURCE = "../skarb-desktop/src-tauri/icons/icon.svg";
+const SOURCE = "../the-book/assets/skarb/app-icon.svg";
 const CROPPED = "icons/icon.svg";
 
 const source = await Bun.file(SOURCE).text();
