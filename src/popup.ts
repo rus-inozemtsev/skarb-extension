@@ -373,7 +373,7 @@ function renderLengths() {
   [...get("lengths").children].forEach((button, index) => {
     const isChosen = LENGTHS[index] === length;
     button.ariaPressed = String(isChosen);
-    button.className = `ui-button ${isChosen ? "ui-button-primary" : "ui-button-secondary"}`;
+    button.classList.toggle("ui-selected", isChosen);
   });
 }
 
@@ -503,6 +503,7 @@ function handleListKey(event: KeyboardEvent) {
 for (const value of LENGTHS) {
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "ui-button ui-button-secondary";
   button.textContent = String(value);
   button.addEventListener("click", () => setLength(value));
   get("lengths").append(button);
