@@ -6,7 +6,15 @@ The extension has no vault of its own. It asks the [Skarb app for Mac](https://g
 
 ## Status
 
-Skarb does not offer the extension to new users for now. An extension that is already installed keeps working with the Skarb app for Mac.
+Skarb does not offer the extension to new users for now. An extension that is already installed keeps working with the Skarb app for Mac. The extension for Safari stays inside the app, which updates it.
+
+## Update
+
+In Chrome an extension that was installed by hand is updated by hand too:
+
+1. Download [`skarb-extension-chrome.zip`](https://github.com/rus-inozemtsev/skarb-extension/releases/latest/download/skarb-extension-chrome.zip) and unpack it.
+2. Replace the files in the folder of the extension with the new ones.
+3. Open `chrome://extensions` and click the reload icon of Skarb.
 
 ## Use
 
