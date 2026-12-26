@@ -4,22 +4,9 @@ A browser extension of the [Skarb](https://github.com/rus-inozemtsev/skarb) pass
 
 The extension has no vault of its own. It asks the [Skarb app for Mac](https://github.com/rus-inozemtsev/skarb-desktop), which works without a connection and without an account.
 
-## Install
+## Status
 
-You need Skarb for Mac 0.6.0 or newer. Open it once, so that the browsers find it.
-
-### Chrome
-
-1. Download [`skarb-extension-chrome.zip`](https://github.com/rus-inozemtsev/skarb-extension/releases/latest/download/skarb-extension-chrome.zip) and unpack it into a folder that you will keep.
-2. Open `chrome://extensions` and turn on "Developer mode".
-3. Click "Load unpacked" and choose the folder.
-4. Pin Skarb with the puzzle icon in the toolbar.
-
-When there is a new version, the window of the extension shows a button with its number, which opens [the steps of the update](https://plotno.by/docs/skarb/browser-extension#update): replace the files in the folder and click the reload icon of Skarb on `chrome://extensions`.
-
-### Safari
-
-The extension is inside Skarb for Mac and needs Safari 18.4 or newer. Open Safari, then Settings → Extensions, and turn on Skarb. The app updates it.
+Skarb does not offer the extension to new users for now. An extension that is already installed keeps working with the Skarb app for Mac.
 
 ## Use
 
