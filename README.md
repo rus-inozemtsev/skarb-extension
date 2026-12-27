@@ -1,5 +1,7 @@
 # Skarb for Chrome and Safari
 
+**Status: alpha.**
+
 A browser extension of the [Skarb](https://github.com/rus-inozemtsev/skarb) password manager. It fills in logins, saves new passwords and generates random ones. It does nothing until you click its icon, so it does not conflict with another password manager.
 
 The extension has no vault of its own. It asks the [Skarb app for Mac](https://github.com/rus-inozemtsev/skarb-desktop), which works without a connection and without an account.
